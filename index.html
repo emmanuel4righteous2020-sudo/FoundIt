@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoundIt | Lost & Found</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>FoundIt</h1>
+        <p>Helping people find what they've misplaced.</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="#recently-found">Recently Found</a>
+        <a href="#report-item">Report Item</a>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h2>Lost something?</h2>
+
+            <p>
+                Don't worry. FoundIt helps connect people
+                who have lost items with those who find them.
+            </p>
+
+            <div class="hero-buttons">
+                <button onclick="location.href='#report-item'">
+                    Report a Lost Item
+                </button>
+                <button onclick="location.href='#report-item'">
+                    Report a Found Item
+                </button>
+            </div>
+        </section>
+
+
+        <section class="how-it-works">
+            <h2>How FoundIt Works</h2>
+
+            <div class="steps-container">
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <div class="step-content">
+                        <h3>Report an Item</h3>
+                        <p>Report an item you've lost or found.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <div class="step-content">
+                        <h3>Browse Listings</h3>
+                        <p>Search through reported items to find a match.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <div class="step-content">
+                        <h3>Reconnect with the Owner</h3>
+                        <p>Contact the relevant person to arrange a safe return.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="report-item">
+            <h2>Report a Found Item</h2>
+
+            <form>
+
+                <label for="itemName">Item Name</label>
+                <input
+                    type="text"
+                    id="itemName"
+                    name="itemName"
+                    placeholder="Enter item name"
+                    required
+                >
+
+                <label for="itemDescription">Description</label>
+                <textarea
+                    id="itemDescription"
+                    name="itemDescription"
+                    placeholder="Describe the item you found"
+                    required
+                ></textarea>
+
+                <label for="itemCategory">Category</label>
+                <select id="itemCategory" name="itemCategory" required>
+                    <option value="">Select a category</option>
+                    <option value="wallet">Wallet</option>
+                    <option value="phone">Phone</option>
+                    <option value="bag">Bag</option>
+                </select>
+
+                <label for="itemLocation">Location Found</label>
+                <input
+                    type="text"
+                    id="itemLocation"
+                    name="itemLocation"
+                    placeholder="Where did you find this item?"
+                    required
+                >
+                <button type="submit">Report Found Item</button>
+
+            </form>
+        </section>           
+
+                
+        <section id="recently-found">
+            <h2>Recently Found Items</h2>
+            <label for="itemSearch">Search for an item</label>
+            <input
+                type="text"
+                id="itemSearch"
+                placeholder="Search for an item..."
+            >
+
+            <div class="items-container">
+
+                <div class="item-card">
+                    <img src="https://placehold.co/300x200" alt="Black Backpack">
+
+                    <h3>Black Backpack</h3>
+
+                    <p>A black backpack found near the library.</p>
+
+                    <p><strong>Location:</strong> Main Library</p>
+
+                    <p><strong>Date:</strong> December 1, 2026</p>
+
+                    <button>View Details</button>
+                </div>
+
+                
+                <div class="item-card">
+                    <img src="https://placehold.co/300x200" alt="Samsung Phone">
+                    <h3>Samsung Phone</h3>
+
+                    <p>A Samsung phone found in school parking area.</p>
+
+                    <p><strong>Location:</strong> Parking area.</p>
+
+                    <p><strong>Date:</strong> December 2, 2026</p>
+
+                    <button>View Details</button>
+                </div>
+
+
+
+                <div class="item-card">
+                    <img src="https://placehold.co/300x200" alt="Black wallet">
+                    <h3>Black wallet</h3>
+
+                    <p>A black wallet found near the cafeteria.</p>
+
+                    <p><strong>Location:</strong> Cafeteria</p>
+
+                    <p><strong>Date:</strong> November 15, 2026</p>
+
+                    <button>View Details</button>
+                </div>
+            </div>
+        </section>    
+
+    </main>
+
+    <footer>
+        <p>© 2026 FoundIt. All rights reserved.</p>
+    </footer>
+
+<script src="script.js"></script>
+</body>
+
+</html>
