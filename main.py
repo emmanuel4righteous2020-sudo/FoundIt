@@ -86,27 +86,44 @@ def get_items(db: Session = Depends(get_db)):
     return items
 
 
+
 @app.post("/upload-image/")
 async def upload_image(file: UploadFile = File(...)):
-    # Check that the uploaded file is an image
-    if not file.content_type or not file.content_type.startswith("image/"):
+
+    # Allowed image formats
+    allowed_types = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ]
+
+    if file.content_type not in allowed_types:
         raise HTTPException(
             status_code=400,
-            detail="Only image files are allowed"
+            detail="Only JPG, PNG and WEBP images are allowed"
         )
 
-    # Create a unique filename
-    file_extension = os.path.splitext(file.filename)[1]
-    filename = f"{os.urandom(8).hex()}{file_extension}"
+    # Limit image size to 5MB
+    contents = await file.read()
+
+    if len(contents) > 5 * 1024 * 1024:
+        raise HTTPException(
+            status_code=400,
+            detail="Image must not exceed 5MB"
+        )
+
+    # Generate a unique filename
+    extension = os.path.splitext(file.filename)[1].lower()
+
+    filename = f"{os.urandom(8).hex()}{extension}"
 
     file_path = os.path.join(UPLOAD_DIR, filename)
 
-    # Save the image
+    # Save image
     with open(file_path, "wb") as buffer:
-        shutil.copyfileobj(file.file, buffer)
+        buffer.write(contents)
 
     return {
         "message": "Image uploaded successfully!",
         "image_url": f"/uploads/{filename}"
     }
-
