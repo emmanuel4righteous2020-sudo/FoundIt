@@ -104,6 +104,8 @@
                     <option value="wallet">Wallet</option>
                     <option value="phone">Phone</option>
                     <option value="bag">Bag</option>
+                    <option value="shoe">shoe</option>
+                    <option value="watch">watch</option>
                 </select>
 
                 <label for="itemLocation">Location Found</label>
@@ -114,6 +116,22 @@
                     placeholder="Where did you find this item?"
                     required
                 >
+
+                <label for="itemContact">Your Contact Information</label>
+                <input
+                    type="text"
+                    id="itemContact"
+                    name="itemContact"
+                    placeholder="Enter your email or phone number"
+                    required
+                >
+
+
+                <label for="itemImage">Upload Item Image</label>
+                <input type="file" id="itemImage" name="itemImage" accept="image/*">
+
+                <img id="imagePreview" src="" alt="Selected item preview" style="display: none; width: 150px; margin-top: 10px; border-radius: 10px;">
+                
                 <button type="submit">Report Found Item</button>
 
             </form>
@@ -183,6 +201,33 @@
     </footer>
 
 <script src="script.js"></script>
+
+
+<!-- ITEM DETAILS MODAL -->
+<div id="itemModal" class="modal-overlay">
+
+    <div class="modal-content">
+
+        <button id="closeModal" class="close-modal">&times;</button>
+
+        <img id="modalImage" src="" alt="Found item">
+
+        <h2 id="modalName"></h2>
+
+        <span id="modalCategory"></span>
+
+        <p id="modalDescription"></p>
+
+        <p><strong>Location:</strong> <span id="modalLocation"></span></p>
+
+        <p><strong>Date Found:</strong> <span id="modalDate"></span></p>
+
+        <p><strong>Contact:</strong> <span id="modalContact"></span></p>
+
+    </div>
+
+</div>
+
 </body>
 
 </html>
